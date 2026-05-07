@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martina Picker · Joyas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --tinta:   #1A1815;
+            --papel:   #F5F1EB;
+            --hueso:   #EDE5D8;
+            --tostado: #B8946B;
+            --musgo:   #2F3E2C;
+            --carbon:  #0E0C0A;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--papel);
+            color: var(--tinta);
+            font-family: 'Manrope', sans-serif;
+            font-weight: 400;
+            font-size: 15px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── EYEBROW ── */
+        .eyebrow {
+            font-family: 'Manrope', sans-serif;
+            font-size: 10px;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--tostado);
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px 52px;
+            background-color: var(--papel);
+            border-bottom: 1px solid rgba(26,24,21,.08);
+        }
+
+        .nav-logo {
+            display: flex; flex-direction: column; gap: 2px;
+            text-decoration: none; color: var(--tinta);
+        }
+        .nav-logo-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic; font-weight: 400;
+            font-size: 22px; line-height: 1;
+        }
+        .nav-logo-sub {
+            font-size: 9px; letter-spacing: .45em; text-transform: uppercase;
+        }
+
+        .nav-links { display: flex; gap: 40px; list-style: none; }
+        .nav-links a {
+            font-size: 10px; letter-spacing: .3em; text-transform: uppercase;
+            text-decoration: none; color: var(--tinta); transition: color .2s;
+        }
+        .nav-links a:hover { color: var(--tostado); }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            background-color: var(--carbon);
+            display: flex; align-items: flex-end;
+            padding: 80px 52px 72px;
+            position: relative; overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+            transform: scale(1.25);
+            transform-origin: center center;
+            z-index: 0;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(14,12,10,.92) 0%,
+                rgba(14,12,10,.6) 50%,
+                rgba(14,12,10,.35) 100%
+            );
+            z-index: 1;
+        }
+        .hero-orb { display: none; }
+        .hero-content { position: relative; z-index: 2; max-width: 660px; }
+        .hero-logo {
+            display: flex; flex-direction: column; gap: 4px;
+            margin-bottom: 32px;
+        }
+        .hero-logo-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic; font-weight: 400;
+            font-size: 38px; line-height: 1;
+            color: var(--papel);
+        }
+        .hero-logo-sub {
+            font-size: 11px; letter-spacing: .5em;
+            text-transform: uppercase; color: var(--tostado);
+        }
+        .hero-orb {
+            position: absolute;
+            right: 8%; top: 50%; transform: translateY(-50%);
+            width: 380px; height: 380px; border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%,
+                rgba(184,148,107,.22) 0%,
+                rgba(120,100,80,.08) 55%,
+                transparent 100%);
+            pointer-events: none;
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 660px; }
+        .hero-eyebrow {
+            font-size: 10px; letter-spacing: .35em; text-transform: uppercase;
+            color: var(--tostado); margin-bottom: 28px;
+        }
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: clamp(52px, 7vw, 92px);
+            line-height: 1.0; color: var(--papel); margin-bottom: 20px;
+        }
+        .hero-title em { font-style: italic; color: var(--tostado); }
+        .hero-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic; font-size: 19px;
+            color: rgba(245,241,235,.6); line-height: 1.55; margin-bottom: 44px;
+        }
+        .hero-cta { display: flex; gap: 32px; align-items: center; flex-wrap: wrap; }
+
+        .btn-light {
+            font-size: 10px; letter-spacing: .3em; text-transform: uppercase;
+            text-decoration: none; color: var(--tinta);
+            background-color: var(--papel); padding: 14px 32px;
+            transition: background-color .2s, color .2s; display: inline-block;
+        }
+        .btn-light:hover { background-color: var(--tostado); color: var(--papel); }
+
+        .btn-ghost {
+            font-size: 10px; letter-spacing: .3em; text-transform: uppercase;
+            text-decoration: none; color: rgba(245,241,235,.65);
+            border-bottom: 1px solid rgba(245,241,235,.28); padding-bottom: 2px;
+            transition: color .2s, border-color .2s; display: inline-block;
+        }
+        .btn-ghost:hover { color: var(--tostado); border-color: var(--tostado); }
+
+        .scroll-line {
+            position: absolute; bottom: 0; left: 52px;
+            width: 1px; height: 60px;
+            background: linear-gradient(to bottom, transparent, rgba(184,148,107,.5));
+            animation: pulse 2.2s ease-in-out infinite;
+        }
+        @keyframes pulse { 0%,100%{opacity:.3} 50%{opacity:1} }
+
+        /* ── PROMISE BAND ── */
+        .promise-band {
+            background-color: var(--tostado);
+            padding: 22px 52px;
+            display: flex; align-items: center; justify-content: center;
+            gap: 40px; flex-wrap: wrap;
+        }
+        .promise-item { display: flex; flex-direction: column; gap: 2px; align-items: center; }
+        .promise-label {
+            font-size: 9px; letter-spacing: .3em; text-transform: uppercase;
+            color: rgba(245,241,235,.7);
+        }
+        .promise-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic; font-size: 16px; color: var(--papel);
+        }
+        .dot {
+            width: 3px; height: 3px; border-radius: 50%;
+            background-color: rgba(245,241,235,.35); flex-shrink: 0;
+        }
+
+        /* ── SECTION BASE ── */
+        section { padding: 96px 52px; }
+
+        .section-eyebrow { margin-bottom: 16px; }
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: clamp(34px, 4.5vw, 54px);
+            line-height: 1.05;
+        }
+        .section-title em { font-style: italic; color: var(--tostado); }
+
+        hr.divider { border: none; border-top: 1px solid rgba(26,24,21,.1); }
+
+        /* ── HEMISPHERES ── */
+        .hemispheres {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 2px; background-color: rgba(26,24,21,.08);
+        }
+        .hemisphere { background-color: var(--papel); padding: 64px 52px; }
+        .hemisphere:nth-child(2) { background-color: var(--hueso); }
+
+        .hemi-label {
+            font-size: 9px; letter-spacing: .35em; text-transform: uppercase;
+            color: var(--tostado); margin-bottom: 12px;
+        }
+        .hemi-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300; font-size: 40px; line-height: 1.1; margin-bottom: 6px;
+        }
+        .hemi-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic; font-size: 15px;
+            color: rgba(26,24,21,.55); margin-bottom: 36px;
+        }
+        .spec-row {
+            padding: 15px 0;
+            border-top: 1px solid rgba(26,24,21,.08);
+            display: flex; flex-direction: column; gap: 4px;
+        }
+        .spec-label {
+            font-size: 9px; letter-spacing: .3em; text-transform: uppercase;
+            color: var(--tostado);
+        }
+        .spec-value { font-size: 13px; line-height: 1.55; }
+
+        /* ── MANIFESTO ── */
+        .manifesto {
+            background-color: var(--tinta);
+            padding: 80px 52px; text-align: center;
+        }
+        .manifesto-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(22px, 3.5vw, 40px);
+            line-height: 1.35; color: var(--papel);
+            max-width: 800px; margin: 0 auto 18px;
+        }
+        .manifesto-label {
+            font-size: 9px; letter-spacing: .4em; text-transform: uppercase;
+            color: var(--tostado);
+        }
+
+        /* ── PRODUCTS GRID ── */
+        .products-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px;
+        }
+        .product-card { display: flex; flex-direction: column; gap: 14px; }
+
+        .product-image {
+            aspect-ratio: 3/4; position: relative; overflow: hidden;
+            background-color: var(--hueso);
+        }
+        .product-image img {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+            object-fit: cover; object-position: center center;
+            display: block;
+            transform: scale(1.55);
+            transform-origin: center center;
+        }
+
+        .product-label { font-size: 9px; letter-spacing: .3em; text-transform: uppercase; color: var(--tostado); }
+        .product-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400; font-size: 20px; line-height: 1.2;
+        }
+        .product-desc { font-size: 12px; line-height: 1.65; color: rgba(26,24,21,.68); }
+        .product-price { font-size: 12px; font-weight: 500; }
+        .product-avail { font-size: 10px; color: rgba(26,24,21,.45); }
+
+        /* ── ATELIER SECTION ── */
+        .atelier-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 72px; align-items: center;
+        }
+        .atelier-text p {
+            font-size: 14px; line-height: 1.8;
+            color: rgba(245,241,235,.72); margin-bottom: 18px;
+        }
+        .atelier-text p:last-child { margin-bottom: 0; }
+
+        .atelier-images { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .atelier-block {
+            aspect-ratio: 3/4; background-color: rgba(255,255,255,.03);
+            position: relative; overflow: hidden;
+            border: 1px solid rgba(255,255,255,.04);
+        }
+        .atelier-block:first-child { grid-column: span 2; aspect-ratio: 16/9; }
+        .atelier-block img {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+            object-fit: cover; object-position: center;
+            display: block;
+            transform: scale(1.5);
+            transform-origin: center center;
+        }
+        .atelier-caption {
+            position: absolute; bottom: 14px; left: 16px;
+            font-size: 9px; letter-spacing: .3em; text-transform: uppercase;
+            color: var(--tostado); z-index: 2;
+        }
+
+        /* ── COMPROMISO ── */
+        .compromiso-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 72px; align-items: center;
+        }
+        .compromiso-visual {
+            aspect-ratio: 3/4;
+            position: relative; overflow: hidden;
+        }
+        .compromiso-visual img {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+            object-fit: cover; object-position: center;
+            display: block;
+            transform: scale(1.5);
+            transform-origin: center center;
+        }
+
+        .compromiso-text p { font-size: 14px; line-height: 1.8; margin-bottom: 16px; }
+        .compromiso-text p:last-of-type { margin-bottom: 0; }
+
+        .btn-dark {
+            font-size: 10px; letter-spacing: .3em; text-transform: uppercase;
+            text-decoration: none; color: var(--papel);
+            background-color: var(--tinta); padding: 14px 32px;
+            display: inline-block; margin-top: 32px;
+            transition: background-color .2s;
+        }
+        .btn-dark:hover { background-color: var(--tostado); }
+
+        /* ── CLIENTS BAND ── */
+        .clients-band { background-color: var(--hueso); padding: 80px 52px; }
+        .clients-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 40px; margin-top: 48px;
+        }
+        .client-card { display: flex; flex-direction: column; gap: 16px; }
+        .client-img {
+            aspect-ratio: 3/4; background-color: rgba(26,24,21,.05);
+            position: relative; overflow: hidden;
+        }
+        .client-img img {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+            object-fit: cover; object-position: center center;
+            display: block;
+            transform: scale(1.18);
+            transform-origin: center center;
+        }
+        .client-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic; font-size: 18px; line-height: 1.5;
+        }
+        .client-attr {
+            font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+            color: var(--tostado);
+        }
+
+        /* ── ABOUT ── */
+        #sobre { background-color: var(--hueso); }
+        .about-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 80px; align-items: start;
+        }
+        .about-text p { font-size: 14px; line-height: 1.85; margin-bottom: 18px; }
+        .about-text p:last-child { margin-bottom: 0; }
+
+        .attr-table { display: flex; flex-direction: column; margin-top: 8px; }
+        .attr-row {
+            display: grid; grid-template-columns: 120px 1fr; gap: 24px;
+            padding: 18px 0;
+            border-top: 1px solid rgba(26,24,21,.09);
+            align-items: start;
+        }
+        .attr-row:last-child { border-bottom: 1px solid rgba(26,24,21,.09); }
+        .attr-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic; font-size: 17px; color: var(--tostado);
+        }
+        .attr-desc { font-size: 12px; line-height: 1.7; color: rgba(26,24,21,.7); }
+
+        /* ── CONTACT ── */
+        #contacto { background-color: var(--tinta); color: var(--papel); text-align: center; }
+        .contact-hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: clamp(36px, 5vw, 64px);
+            line-height: 1.05; color: var(--papel);
+            margin: 20px 0 12px;
+        }
+        .contact-hero-title em { font-style: italic; color: var(--tostado); }
+        .contact-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic; font-size: 18px;
+            color: rgba(245,241,235,.55); margin-bottom: 56px;
+        }
+        .contact-grid {
+            display: grid; grid-template-columns: repeat(3,1fr);
+            gap: 2px; background-color: rgba(255,255,255,.06); margin-bottom: 48px;
+        }
+        .contact-block {
+            background-color: var(--tinta); padding: 44px 36px;
+            display: flex; flex-direction: column; gap: 8px; align-items: center;
+        }
+        .contact-block-label {
+            font-size: 9px; letter-spacing: .38em; text-transform: uppercase;
+            color: var(--tostado);
+        }
+        .contact-block-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 19px; color: var(--papel);
+        }
+        .contact-block-desc {
+            font-size: 11px; color: rgba(245,241,235,.42);
+            line-height: 1.65; max-width: 220px;
+        }
+        .contact-note {
+            font-size: 11px; color: rgba(245,241,235,.3);
+            letter-spacing: .05em;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background-color: var(--carbon);
+            padding: 48px 52px;
+            display: flex; align-items: center;
+            justify-content: space-between; flex-wrap: wrap; gap: 24px;
+        }
+        .footer-logo { display: flex; align-items: center; }
+        .footer-logo img {
+            height: 48px; width: auto; display: block;
+            filter: invert(1);
+        }
+        .footer-tagline { font-size: 11px; color: rgba(245,241,235,.35); letter-spacing: .04em; }
+        .footer-links { display: flex; gap: 28px; }
+        .footer-links a {
+            font-size: 10px; letter-spacing: .25em; text-transform: uppercase;
+            text-decoration: none; color: rgba(245,241,235,.38);
+            transition: color .2s;
+        }
+        .footer-links a:hover { color: var(--tostado); }
+
+        /* ── WHATSAPP FLOAT ── */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px; right: 28px;
+            z-index: 200;
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none;
+            background-color: #25D366;
+            color: white;
+            border-radius: 999px;
+            padding: 14px 22px 14px 18px;
+            box-shadow: 0 8px 24px rgba(37,211,102,.35);
+            transition: transform .2s, box-shadow .2s;
+            font-family: 'Manrope', sans-serif;
+            font-size: 11px; letter-spacing: .25em;
+            text-transform: uppercase; font-weight: 500;
+        }
+        .whatsapp-float:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(37,211,102,.45);
+        }
+        .whatsapp-float svg { width: 24px; height: 24px; fill: white; flex-shrink: 0; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 960px) {
+            nav { padding: 18px 24px; }
+            .nav-links { display: none; }
+            section { padding: 64px 24px; }
+            .hero { padding: 80px 24px 64px; }
+            .promise-band { padding: 20px 24px; gap: 20px; }
+            .hemispheres { grid-template-columns: 1fr; }
+            .products-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+            .atelier-grid, .about-grid, .compromiso-grid { grid-template-columns: 1fr; gap: 40px; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .clients-grid { grid-template-columns: 1fr; }
+            footer { flex-direction: column; align-items: flex-start; padding: 40px 24px; }
+            .manifesto { padding: 64px 24px; }
+            .clients-band { padding: 64px 24px; }
+        }
+        @media (max-width: 540px) {
+            .products-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 44px; }
+            .whatsapp-float { bottom: 18px; right: 18px; padding: 14px; }
+            .whatsapp-float span { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ════ NAV ════ -->
+<nav>
+    <a href="#inicio" class="nav-logo">
+        <span class="nav-logo-name">Martina Picker</span>
+        <span class="nav-logo-sub">J O Y A S</span>
+    </a>
+    <ul class="nav-links">
+        <li><a href="#cotidiano">Cotidiano</a></li>
+        <li><a href="#compromiso">Compromiso</a></li>
+        <li><a href="#atelier">Atelier</a></li>
+        <li><a href="#sobre">Nosotros</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+    </ul>
+</nav>
+
+<!-- ════ HERO ════ -->
+<section class="hero" id="inicio">
+    <img src="../fotos/publicaciones_page-0025.jpg" alt="" class="hero-bg" aria-hidden="true">
+    <div class="hero-content">
+        <div class="hero-logo">
+            <span class="hero-logo-name">Martina Picker</span>
+            <span class="hero-logo-sub">J O Y A S</span>
+        </div>
+        <p class="hero-eyebrow">Atelier Digital &middot; Santiago de Chile</p>
+        <h1 class="hero-title">
+            Joyas que<br>
+            <em>acompañan,</em><br>
+            no que se exhiben.
+        </h1>
+        <p class="hero-sub">
+            Plata 950 y oro 18K. Diseñado, fundido<br>
+            y engastado por Martina en Santiago.
+        </p>
+        <div class="hero-cta">
+            <a href="#cotidiano" class="btn-light">Ver colección</a>
+            <a href="#compromiso" class="btn-ghost">Argollas a medida</a>
+        </div>
+    </div>
+    <div class="scroll-line"></div>
+</section>
+
+<!-- ════ PROMISE BAND ════ -->
+<div class="promise-band">
+    <div class="promise-item">
+        <span class="promise-label">Material</span>
+        <span class="promise-value">Plata 950 · Oro 18K</span>
+    </div>
+    <div class="dot"></div>
+    <div class="promise-item">
+        <span class="promise-label">Hecho en</span>
+        <span class="promise-value">Santiago de Chile</span>
+    </div>
+    <div class="dot"></div>
+    <div class="promise-item">
+        <span class="promise-label">Asesoría</span>
+        <span class="promise-value">1 a 1 garantizada</span>
+    </div>
+    <div class="dot"></div>
+    <div class="promise-item">
+        <span class="promise-label">Precio</span>
+        <span class="promise-value">Visible, sin consultar</span>
+    </div>
+</div>
+
+<!-- ════ DOS HEMISFERIOS ════ -->
+<div class="hemispheres">
+    <div class="hemisphere">
+        <p class="hemi-label">I &mdash; Atelier</p>
+        <h2 class="hemi-title">Cotidiano</h2>
+        <p class="hemi-sub">El día. La pieza para usarse.</p>
+        <div>
+            <div class="spec-row">
+                <span class="spec-label">Piezas</span>
+                <span class="spec-value">Esclavas, pulseras de eslabones, colgantes esculturales, anillos con piedras de color, aros, cadenas.</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-label">Material dominante</span>
+                <span class="spec-value">Plata 950 maciza. Oro 18K como excepción premium.</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-label">Ticket</span>
+                <span class="spec-value">$50.000 &mdash; $400.000</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-label">Audiencia</span>
+                <span class="spec-value">Mujer urbana 25&ndash;40 que se compra para sí misma.</span>
+            </div>
+        </div>
+    </div>
+    <div class="hemisphere">
+        <p class="hemi-label">II &mdash; Atelier</p>
+        <h2 class="hemi-title">Compromiso</h2>
+        <p class="hemi-sub">El rito. La pieza para guardar.</p>
+        <div>
+            <div class="spec-row">
+                <span class="spec-label">Piezas</span>
+                <span class="spec-value">Argollas de matrimonio (corte inglés, clásico), anillos de compromiso, solitarios.</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-label">Material dominante</span>
+                <span class="spec-value">Oro amarillo, blanco o rosa 18K. Diamantes y piedras preciosas a pedido.</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-label">Ticket</span>
+                <span class="spec-value">$400.000 &mdash; $1.500.000</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-label">Audiencia</span>
+                <span class="spec-value">Pareja 28&ndash;40 que evita la joyería tradicional.</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ════ MANIFESTO ════ -->
+<div class="manifesto">
+    <p class="manifesto-quote">
+        &ldquo;Creemos que una pieza vale por cómo está hecha,<br>
+        no por cuánto pesa la caja en que viene.&rdquo;
+    </p>
+    <span class="manifesto-label">Manifiesto &middot; Martina Picker Joyas</span>
+</div>
+
+<!-- ════ COTIDIANO PRODUCTS ════ -->
+<section id="cotidiano">
+    <div style="margin-bottom: 56px;">
+        <p class="eyebrow section-eyebrow">Atelier Cotidiano</p>
+        <h2 class="section-title">La pieza <em>para usarse</em></h2>
+    </div>
+    <div class="products-grid">
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="../fotos/publicaciones_page-0002.jpg" alt="Anillo Solitario plata 950 con circón" style="object-position: center 52%;">
+            </div>
+            <p class="product-label">Anillo &middot; Plata 950</p>
+            <h3 class="product-name">Anillo Solitario</h3>
+            <p class="product-desc">Plata 950. Circón engastado en bisel. Diseñado y fundido en el atelier. Tallas a pedido.</p>
+            <p class="product-price">Desde $98.000</p>
+            <p class="product-avail">Disponible &middot; Tallas 12 a 18</p>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="../fotos/publicaciones_page-0013.jpg" alt="Colgante Flor plata 950" style="object-position: center 38%;">
+            </div>
+            <p class="product-label">Cadena + Colgante &middot; Plata 950</p>
+            <h3 class="product-name">Colgante Flor</h3>
+            <p class="product-desc">Cadena y colgante de plata macizo. Técnica de moldeado en cera y sand casting. Hecho en el atelier.</p>
+            <p class="product-price">Desde $120.000</p>
+            <p class="product-avail">Disponible</p>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="../fotos/publicaciones_page-0016.jpg" alt="Pulsera eslabones plata 950" style="object-position: center 62%;">
+            </div>
+            <p class="product-label">Pulsera &middot; Plata 950</p>
+            <h3 class="product-name">Pulsera Eslabones</h3>
+            <p class="product-desc">Pulsera de eslabones en plata 950 maciza. Cada eslabón trabajado a mano en el atelier.</p>
+            <p class="product-price">Desde $180.000</p>
+            <p class="product-avail">Disponible &middot; Medidas a pedido</p>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="../fotos/publicaciones_page-0009.jpg" alt="Anillo rubís engaste invisible" style="object-position: center 55%;">
+            </div>
+            <p class="product-label">Anillo &middot; Plata 950 + Rubís</p>
+            <h3 class="product-name">Anillo Rubís</h3>
+            <p class="product-desc">Plata 950 con rubís en engaste invisible. Diseñado y engastado en el atelier bajo supervisión directa.</p>
+            <p class="product-price">Desde $220.000</p>
+            <p class="product-avail">A pedido &middot; 7 días hábiles</p>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="../fotos/publicaciones_page-0025.jpg" alt="Esclava maciza plata 950" style="object-position: center 32%;">
+            </div>
+            <p class="product-label">Esclava &middot; Plata 950</p>
+            <h3 class="product-name">Esclava Maciza</h3>
+            <p class="product-desc">Esclava maciza de plata 950. Sand casting. Textura natural de fundición preservada.</p>
+            <p class="product-price">Desde $280.000</p>
+            <p class="product-avail">Disponible</p>
+        </div>
+
+        <div class="product-card">
+            <div class="product-image">
+                <img src="../fotos/publicaciones_page-0011.jpg" alt="Aros y colgante plata 950" style="object-position: center 35%;">
+            </div>
+            <p class="product-label">Aros &middot; Brillantes + Oro 18K</p>
+            <h3 class="product-name">Aros de brillantes 1 ct</h3>
+            <p class="product-desc">Brillantes de 1 quilate cada uno engastados en oro 18K. Pieza de alta joyería hecha por encargo en el atelier.</p>
+            <p class="product-price">Desde $5.000.000</p>
+            <p class="product-avail">A pedido &middot; Asesoría 1 a 1</p>
+        </div>
+
+    </div>
+</section>
+
+<hr class="divider">
+
+<!-- ════ ATELIER / PROCESO ════ -->
+<section id="atelier" style="background-color: var(--carbon); color: var(--papel);">
+    <div class="atelier-grid">
+        <div class="atelier-text">
+            <p class="eyebrow section-eyebrow">El Oficio</p>
+            <h2 class="section-title" style="color: var(--papel); margin-bottom: 32px;">
+                El banco<br><em>adelante.</em>
+            </h2>
+            <p>
+                Martina diseña, funde y engasta cada pieza en su atelier de Santiago.
+                El proceso está adelante, no detrás del mostrador.
+            </p>
+            <p>
+                Cada pieza pasa por cera, sand casting o moldeado directo, soldadura,
+                pulido y engaste. El sello MP más la indicación de material &mdash; 950 para
+                plata, 18K para oro &mdash; queda grabado al interior antes del pulido final.
+                Es la firma que sobrevive al uso.
+            </p>
+            <p>
+                Algunas piezas se realizan con un taller asociado bajo supervisión directa.
+                La diferencia está siempre declarada en la ficha del producto.
+                Esa honestidad es el diferenciador estructural de la marca.
+            </p>
+        </div>
+        <div class="atelier-images">
+            <div class="atelier-block">
+                <img src="../fotos/publicaciones_page-0006.jpg" alt="Banco del orfebre" style="object-position: center 48%;">
+                <span class="atelier-caption">Banco del orfebre &middot; Atelier Santiago</span>
+            </div>
+            <div class="atelier-block">
+                <img src="../fotos/publicaciones_page-0007.jpg" alt="Granalla de plata 950" style="object-position: center 58%;">
+                <span class="atelier-caption">Granalla de plata 950</span>
+            </div>
+            <div class="atelier-block">
+                <img src="../fotos/publicaciones_page-0004.jpg" alt="Proceso de hechura" style="object-position: center 52%;">
+                <span class="atelier-caption">Proceso de hechura</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════ COMPROMISO ════ -->
+<section id="compromiso">
+    <div style="margin-bottom: 56px;">
+        <p class="eyebrow section-eyebrow">Atelier Compromiso</p>
+        <h2 class="section-title">El rito. <em>La pieza para guardar.</em></h2>
+    </div>
+    <div class="compromiso-grid">
+        <div class="compromiso-visual">
+            <img src="../fotos/publicaciones_page-0018.jpg" alt="Argollas de matrimonio oro 18K" style="object-position: center 55%;">
+        </div>
+        <div class="compromiso-text">
+            <p class="eyebrow" style="margin-bottom: 20px;">Argollas y anillos de compromiso</p>
+            <h3 style="font-family:'Cormorant Garamond',serif; font-weight:300; font-size:32px; line-height:1.2; margin-bottom:20px;">
+                Diseñadas con quien<br>
+                <em style="font-style:italic; color:var(--tostado);">las va a llevar.</em>
+            </h3>
+            <p>Para parejas que evitan la joyería tradicional. Siempre hay una llamada antes de pedir &mdash; una conversación real con quien hace la pieza. Materiales declarados, técnica explicada, precio visible.</p>
+
+            <div style="margin-top: 28px;">
+                <div class="spec-row">
+                    <span class="spec-label">Productos</span>
+                    <span class="spec-value">Argollas corte inglés, argollas clásico, anillos de compromiso, solitarios.</span>
+                </div>
+                <div class="spec-row">
+                    <span class="spec-label">Material</span>
+                    <span class="spec-value">Oro amarillo, blanco o rosa 18K. Diamantes y piedras preciosas a pedido.</span>
+                </div>
+                <div class="spec-row">
+                    <span class="spec-label">Ticket</span>
+                    <span class="spec-value">$400.000 &mdash; $1.500.000 argollas. Hasta $2.500.000 con piedra.</span>
+                </div>
+                <div class="spec-row">
+                    <span class="spec-label">Proceso</span>
+                    <span class="spec-value">Llamada de asesoría &rarr; diseño &rarr; confirmación &rarr; hechura &rarr; entrega. Sin presión de venta.</span>
+                </div>
+            </div>
+
+            <a href="#contacto" class="btn-dark">Consultar argollas</a>
+        </div>
+    </div>
+</section>
+
+<!-- ════ CLIENTES REALES ════ -->
+<div class="clients-band">
+    <p class="eyebrow">Clientes reales &middot; Sus piezas</p>
+    <div class="clients-grid">
+        <div class="client-card">
+            <div class="client-img">
+                <img src="../fotos/publicaciones_page-0021.jpg" alt="Maida y José con sus argollas" style="object-position: center 48%;">
+            </div>
+            <p class="client-quote">"Ellos eligieron argollas corte inglés en oro amarillo. Un clásico que no pasa de moda."</p>
+            <span class="client-attr">Maida &amp; José &middot; Matrimonio 2024</span>
+        </div>
+        <div class="client-card">
+            <div class="client-img">
+                <img src="../fotos/publicaciones_page-0020.jpg" alt="Argollas de matrimonio oro 18K" style="object-position: center 58%;">
+            </div>
+            <p class="client-quote">"Argollas corte inglés en oro amarillo 18K. Para una pareja que evita la joyería tradicional."</p>
+            <span class="client-attr">Atelier Compromiso &middot; Oro 18K</span>
+        </div>
+        <div class="client-card">
+            <div class="client-img">
+                <img src="../fotos/publicaciones_page-0023.jpg" alt="Packaging Martina Picker Joyas" style="object-position: center 58%;">
+            </div>
+            <p class="client-quote">"Cada pieza llega en su caja y bolsa de marca. El detalle que completa la experiencia."</p>
+            <span class="client-attr">Packaging &middot; Martina Picker Joyas</span>
+        </div>
+    </div>
+</div>
+
+<!-- ════ SOBRE EL ATELIER ════ -->
+<section id="sobre">
+    <div class="about-grid">
+        <div>
+            <p class="eyebrow section-eyebrow">Sobre el Atelier</p>
+            <h2 class="section-title" style="margin-bottom: 32px;">
+                Joyería <em>real,</em><br>accesible y honesta.
+            </h2>
+            <div class="about-text">
+                <p>
+                    Martina Picker es educadora de párvulo y orfebre. Diseña, funde y engasta
+                    cada pieza en su atelier de Santiago. Algunas las hace ella misma; otras
+                    las trabaja con un taller asociado bajo su supervisión, para sostener un
+                    catálogo más amplio sin sacrificar control.
+                </p>
+                <p>
+                    Lo que empezó como una tienda de Instagram en plata terminó siendo un
+                    atelier digital que cubre desde el aro de uso diario hasta las argollas
+                    de matrimonio en oro 18K. La promesa es la misma desde el primer día:
+                    que cada cliente sepa qué está comprando, de qué está hecho, y quién lo hizo.
+                </p>
+            </div>
+        </div>
+        <div>
+            <p class="eyebrow" style="margin-bottom: 20px;">Atributos de marca</p>
+            <div class="attr-table">
+                <div class="attr-row">
+                    <span class="attr-name">Hecha a mano</span>
+                    <span class="attr-desc">Material declarado, técnica explicada, fotos del banco del orfebre con frecuencia mensual mínima.</span>
+                </div>
+                <div class="attr-row">
+                    <span class="attr-name">Honesta</span>
+                    <span class="attr-desc">Precios visibles en web, no &ldquo;consultar&rdquo;. Distinción explícita entre piezas hechas en atelier propio y en taller asociado.</span>
+                </div>
+                <div class="attr-row">
+                    <span class="attr-name">De autor</span>
+                    <span class="attr-desc">Martina aparece. Su historia, su mano, su firma. La marca tiene rostro.</span>
+                </div>
+                <div class="attr-row">
+                    <span class="attr-name">Atemporal</span>
+                    <span class="attr-desc">Las colecciones se mantienen. No hay rebajas de temporada porque no hay temporadas.</span>
+                </div>
+                <div class="attr-row">
+                    <span class="attr-name">Cercana</span>
+                    <span class="attr-desc">Asesoría 1 a 1 garantizada para todo ticket sobre $300.000. Para argollas siempre hay una llamada antes de pedir.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════ CONTACTO ════ -->
+<section id="contacto">
+    <img src="../fotos/Logo%20Martina%20Picker%20Joyas.jpg" alt="Martina Picker Joyas" style="height: 90px; width: auto; display: block; margin: 0 auto 32px; filter: invert(1);">
+    <p class="eyebrow">Contacto</p>
+    <h2 class="contact-hero-title">
+        Te ayudamos<br><em>a elegir la pieza.</em>
+    </h2>
+    <p class="contact-sub">Asesoría real con quien hace la joya.</p>
+
+    <div class="contact-grid">
+        <div class="contact-block">
+            <span class="contact-block-label">Instagram</span>
+            <span class="contact-block-value">@joyasmartinapicker</span>
+            <span class="contact-block-desc">Respuesta directa de Martina. Consultas, process posts y catálogo actualizado.</span>
+        </div>
+        <div class="contact-block">
+            <span class="contact-block-label">Email</span>
+            <span class="contact-block-value">hola@martinapicker.cl</span>
+            <span class="contact-block-desc">Para cotizaciones de argollas y compromiso. Respuesta en 48 horas hábiles.</span>
+        </div>
+        <div class="contact-block">
+            <span class="contact-block-label">Atelier</span>
+            <span class="contact-block-value">Santiago de Chile</span>
+            <span class="contact-block-desc">Visitas presenciales para argollas y piezas sobre $300.000, coordinadas por mensaje.</span>
+        </div>
+    </div>
+
+    <p class="contact-note">Sin descuentos de temporada &middot; Sin black friday &middot; Sin solemnidad y sin truco.</p>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+    <div class="footer-logo">
+        <img src="../fotos/Logo%20Martina%20Picker%20Joyas.jpg" alt="Martina Picker Joyas">
+    </div>
+    <span class="footer-tagline">Joyería de autor hecha a mano en Santiago.</span>
+    <nav class="footer-links">
+        <a href="#cotidiano">Cotidiano</a>
+        <a href="#compromiso">Compromiso</a>
+        <a href="#atelier">Atelier</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+</footer>
+
+<!-- ════ WHATSAPP FLOAT ════ -->
+<a href="https://wa.me/56912345678?text=Hola%20Martina%2C%20me%20interesa%20una%20pieza%20del%20atelier" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contáctanos por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 0C7.16 0 0 7.16 0 16c0 2.82.74 5.46 2.04 7.76L0 32l8.46-2.22A15.93 15.93 0 0 0 16 32c8.84 0 16-7.16 16-16S24.84 0 16 0zm0 29.33c-2.4 0-4.65-.65-6.58-1.78l-.47-.28-4.89 1.28 1.31-4.77-.31-.49a13.31 13.31 0 0 1-2.06-7.29c0-7.36 5.99-13.33 13.33-13.33s13.33 5.99 13.33 13.33-5.97 13.33-13.33 13.33zm7.31-9.98c-.4-.2-2.37-1.17-2.74-1.31-.37-.13-.64-.2-.91.2-.27.4-1.04 1.31-1.27 1.58-.23.27-.47.3-.87.1-2.37-1.18-3.93-2.11-5.49-4.79-.41-.71.41-.66 1.18-2.19.13-.27.07-.5-.03-.7-.1-.2-.91-2.19-1.25-3.01-.33-.79-.66-.68-.91-.69h-.78c-.27 0-.7.1-1.07.5-.37.4-1.4 1.37-1.4 3.34s1.43 3.87 1.63 4.14c.2.27 2.81 4.29 6.81 6.02.95.41 1.69.65 2.27.84.95.3 1.82.26 2.51.16.77-.11 2.37-.97 2.7-1.91.33-.94.33-1.74.23-1.91-.1-.16-.37-.27-.77-.47z"/>
+    </svg>
+    <span>Contáctanos</span>
+</a>
+
+</body>
+</html>
